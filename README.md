@@ -122,28 +122,26 @@ Set `AIBRAIN_COMPRESS_LEARN_LOG=/path/to/raw.log` to capture raw output before c
 - JSON scalar values are replaced with type placeholders (`<string>`, `<number>`, etc.)
 - The learning log redacts lines matching `TOKEN`, `KEY`, `SECRET`, `PASSWORD`, `API`, `PWD` patterns
 
-## How it compares to RTK
-
-[RTK](https://github.com/nicholascjohnson/rtk) is a Rust-based token compressor for CLI output. Here is how aibrain-compress differs:
-
-| | aibrain-compress | RTK |
-|---|---|---|
-| Language | Pure Python (stdlib only) | Rust binary |
-| Dependencies | Zero | Requires Rust toolchain or prebuilt binary |
-| Telemetry | None | None |
-| License | MIT | MIT |
-| Install | `pip install aibrain-compress` | cargo install or download binary |
-| Python API | `from aibrain_compress import compress` | Subprocess only |
-| Config | TOML file + env vars + interactive menu | TOML file |
-| Shell hook | Auto-install for bash/PowerShell | Manual setup |
-| Test runners | pytest, vitest, jest, cargo test, go test | pytest, cargo test |
-| Build tools | tsc, eslint, prettier, next, cargo | tsc, cargo |
-| Docker | ps, images, logs | No |
-| Pip/npm | install, list | No |
-| Env/JSON | env, printenv, cat *.json | No |
-| Secret redaction | Automatic in learning log + env output | No |
+## Why Python
 
 aibrain-compress is written in Python because AI agents already run in Python environments. No extra binary to install, no cross-compilation, no platform-specific builds. If you have Python, you have aibrain-compress.
+
+| Feature | aibrain-compress |
+|---|---|
+| Language | Pure Python (stdlib only) |
+| Dependencies | Zero |
+| Telemetry | None |
+| License | MIT |
+| Install | `pip install aibrain-compress` |
+| Python API | `from aibrain_compress import compress` |
+| Config | TOML file + env vars + interactive menu |
+| Shell hook | Auto-install for bash/PowerShell |
+| Test runners | pytest, vitest, jest, cargo test, go test |
+| Build tools | tsc, eslint, prettier, next, cargo |
+| Docker | ps, images, logs |
+| Pip/npm | install, list |
+| Env/JSON | env, printenv, cat *.json |
+| Secret redaction | Automatic in learning log + env output |
 
 ## API reference
 
